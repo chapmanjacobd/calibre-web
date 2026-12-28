@@ -529,7 +529,8 @@ $(function() {
     ratingEditableFields = [];
     $("#books-table > thead > tr > th").each(function() {
         var element = {};
-        if ($(this).attr("data-rating-editable") === "true") {
+        var isRatingField = $(this).attr("data-rating-editable") === "true";
+        if (isRatingField) {
             ratingEditableFields.push($(this).attr("data-field"));
         }
         if ($(this).attr("data-edit")) {
@@ -557,7 +558,7 @@ $(function() {
                 //if (this.id == "comments") {
                 element.editable.display = shorten_html;
             }
-            if ($(this).attr("data-rating-editable") === "true") {
+            if (isRatingField) {
                 element.editable.display = function (value) {
                     $(this).html(ratingFormatter(value));
                 };
@@ -568,6 +569,9 @@ $(function() {
                     if ($.trim(value) === "") return validateText;
                 };
             }
+        } else if (isRatingField) {
+            element.formatter = ratingFormatter;
+            element.escape = false;
         }
         column.push(element);
     });
